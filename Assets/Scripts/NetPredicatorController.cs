@@ -44,7 +44,7 @@ public class NetPredictedController : NetworkBehaviour
 
         // El servidor decide dónde aparece cada jugador.
         if (IsServer)
-            motor.Teleport(motor.ChooseSpawnPosition());
+            motor.Teleport(motor.ChooseSpawnPosition(IsOwner ? 0 : 1));
 
         targetPosition = transform.position;
         NetworkManager.NetworkTickSystem.Tick += OnTick;

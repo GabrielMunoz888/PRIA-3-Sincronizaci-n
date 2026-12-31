@@ -106,13 +106,11 @@ public sealed class CharacterMotorCC : MonoBehaviour
     }
 
     // Elige un punto de aparición al azar.
-    public Vector3 ChooseSpawnPosition()
+    // Devuelve el punto de aparición que le toca a cada jugador.
+    public Vector3 ChooseSpawnPosition(int index)
     {
         if (spawnPoints != null && spawnPoints.Length > 0)
-        {
-            int index = Random.Range(0, spawnPoints.Length);
-            return spawnPoints[index].position;
-        }
+            return spawnPoints[index % spawnPoints.Length].position;
 
         return transform.position + fallbackSpawnOffset;
     }

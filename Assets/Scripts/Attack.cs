@@ -14,6 +14,9 @@ public class Attack : NetworkBehaviour
     [Tooltip("Tiempo entre ataques.")]
     [SerializeField] private float cooldown = 0.5f;
 
+    [Tooltip("Vida que quita cada ataque.")]
+    [SerializeField] private int damage = 10;
+
     private float lastAttackTime;
     private CharacterMotorCC _cm;
 
@@ -49,6 +52,19 @@ public class Attack : NetworkBehaviour
 
             Vector3 dir = (motor.transform.position - pos).normalized;
             motor.ApplyExternalForce(dir * pushForce);
+
+            // El jugador tiene dos colliders: solo cuento uno para no restar el doble.
+            if (c is CapsuleCollider)
+            {
+                PlayerStats stats = motor.GetComponent<PlayerStats>();
+                int newHealth = stats.Health - damage;
+
+                stats.ServerSetHealth(newHealth);
+
+                // Si se queda sin vida, vuelve a 100.
+                if (newHealth <= 0)
+                    stats.ServerResetHealth();
+            }
         }
     }
 }
